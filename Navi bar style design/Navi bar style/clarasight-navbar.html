@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clarasight Navbar</title>
+<style>
+  :root { --navy: #0C0A3A; --violet: #5351F2; --white: #FEFEFF; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--navy); color: var(--white); min-height: 100vh; }
+  .nav { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 22px 32px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+  .logo svg { width: 24px; height: 24px; }
+  .links { display: flex; gap: 32px; list-style: none; }
+  .links a { font-size: 15px; font-weight: 500; color: var(--white); opacity: .8; text-decoration: none; transition: opacity .2s; }
+  .links a:hover { opacity: 1; }
+  .actions { display: flex; align-items: center; gap: 22px; }
+  .login { font-size: 15px; font-weight: 500; color: var(--white); opacity: .8; text-decoration: none; }
+  .login:hover { opacity: 1; }
+  .btn { font-size: 15px; font-weight: 600; padding: 11px 22px; border-radius: 10px; background: var(--violet); color: var(--white); text-decoration: none; border: 1px solid var(--violet); transition: background .2s, color .2s; }
+  .btn:hover { background: var(--white); color: var(--navy); border-color: var(--white); }
+  .menu-btn { display: none; background: none; border: 1px solid rgba(254,254,255,.3); border-radius: 10px; padding: 9px 16px; font: 600 14px system-ui, sans-serif; color: var(--white); cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .nav { flex-wrap: wrap; padding: 16px 20px; }
+    .links, .login, .btn { display: none; }
+    .menu-btn { display: block; }
+    .nav.open .links { display: flex; flex-direction: column; gap: 16px; width: 100%; order: 3; padding-top: 18px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#5351F2"/><circle cx="12" cy="12" r="4" fill="#FEFEFF"/></svg>
+      Clarasight
+    </a>
+    <ul class="links">
+      <li><a href="#">Product</a></li>
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <div class="actions">
+      <a class="login" href="#">Log in</a>
+      <a class="btn" href="#">Book a demo</a>
+      <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+  </script>
+</body>
+</html>

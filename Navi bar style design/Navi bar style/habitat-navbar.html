@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Habitat Navbar</title>
+<style>
+  :root { --wine: #4F1724; --pink: #F3B4C9; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; background: var(--wine); color: var(--pink); min-height: 100vh; }
+  .nav { display: flex; align-items: center; justify-content: space-between; max-width: 1400px; margin: 0 auto; padding: 24px 40px; }
+  .logo { font-weight: 700; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.04em; line-height: 1; color: var(--pink); text-decoration: none; }
+  .links { display: flex; gap: clamp(20px, 3vw, 44px); list-style: none; }
+  .links a { font-weight: 500; font-size: clamp(18px, 2.2vw, 28px); letter-spacing: -0.03em; color: var(--pink); text-decoration: none; transition: background .2s, color .2s; padding: 2px 8px; border-radius: 999px; }
+  .links a:hover { background: var(--pink); color: var(--wine); }
+  .menu-btn { display: none; background: none; border: 2px solid var(--pink); border-radius: 999px; padding: 8px 18px; font: 500 18px "Helvetica Neue", Arial, sans-serif; letter-spacing: -0.02em; color: var(--pink); cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .nav { flex-wrap: wrap; padding: 18px 20px; }
+    .links { display: none; }
+    .menu-btn { display: block; }
+    .nav.open .links { display: flex; flex-direction: column; gap: 6px; width: 100%; order: 3; padding-top: 24px; }
+    .nav.open .links a { font-size: 40px; padding: 0; display: inline-block; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="#">Habitat</a>
+    <ul class="links">
+      <li><a href="#">Work</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+  </nav>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+  </script>
+</body>
+</html>

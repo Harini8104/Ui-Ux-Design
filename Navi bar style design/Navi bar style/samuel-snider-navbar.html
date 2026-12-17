@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samuel Snider Navbar</title>
+<style>
+  :root { --sand: #C4B29D; --taupe: #A18E73; --ink: #2C2B2B; --paper: #F7F3EE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh; }
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; max-width: 1200px; margin: 0 auto; padding: 24px 32px; border-bottom: 1px solid var(--sand); }
+  .links { display: flex; gap: 28px; list-style: none; }
+  .links a, .actions a { font-size: 14px; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; transition: color .2s; }
+  .links a:hover, .actions a:hover { color: var(--taupe); }
+  .logo { font-family: Georgia, "Times New Roman", serif; font-size: 26px; letter-spacing: 0.04em; color: var(--ink); text-decoration: none; text-align: center; }
+  .actions { display: flex; justify-content: flex-end; gap: 24px; }
+  .menu-btn { display: none; background: none; border: 0; color: var(--ink); font: 14px system-ui, sans-serif; cursor: pointer; padding: 6px 0; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--taupe); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .nav { grid-template-columns: auto 1fr auto; padding: 16px 20px; }
+    .logo { grid-column: 2; grid-row: 1; }
+    .links, .actions { display: none; }
+    .menu-btn { display: block; grid-column: 1; grid-row: 1; justify-self: start; }
+    .nav.open .links, .nav.open .actions { display: flex; flex-direction: column; gap: 14px; grid-column: 1 / -1; padding-top: 18px; justify-content: flex-start; }
+    .nav.open .links { grid-row: 2; }
+    .nav.open .actions { grid-row: 3; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main">
+    <ul class="links">
+      <li><a href="#">Shop</a></li>
+      <li><a href="#">Collections</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a class="logo" href="#">Samuel Snider</a>
+    <div class="actions">
+      <a href="#">Search</a>
+      <a href="#">Account</a>
+      <a href="#">Cart (0)</a>
+    </div>
+    <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+  </nav>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+  </script>
+</body>
+</html>

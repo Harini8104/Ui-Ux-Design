@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privy Navbar</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --white: #FFFFFF; --black: #000002; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif; background: var(--white); color: var(--black); min-height: 100vh; }
+  .nav { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 20px 32px; }
+  .logo { font-family: "FFF Acid Grotesk", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.03em; color: var(--black); text-decoration: none; }
+  .links { display: flex; gap: 32px; list-style: none; }
+  .links a { font-size: 16px; color: var(--black); text-decoration: none; }
+  .links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .actions { display: flex; align-items: center; gap: 20px; }
+  .login { font-size: 16px; color: var(--black); text-decoration: none; }
+  .login:hover { text-decoration: underline; text-underline-offset: 6px; }
+  .btn { font-size: 15px; font-weight: 600; padding: 11px 22px; border-radius: 999px; background: var(--black); color: var(--white); border: 1px solid var(--black); text-decoration: none; transition: background .2s, color .2s; }
+  .btn:hover { background: var(--white); color: var(--black); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--black); border-radius: 999px; padding: 9px 16px; font: 600 14px inherit; font-family: inherit; color: var(--black); cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--black); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .nav { flex-wrap: wrap; padding: 16px 20px; }
+    .links, .login, .btn { display: none; }
+    .menu-btn { display: block; }
+    .nav.open .links { display: flex; flex-direction: column; gap: 16px; width: 100%; order: 3; padding-top: 18px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="#">Privy</a>
+    <ul class="links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Developers</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Company</a></li>
+    </ul>
+    <div class="actions">
+      <a class="login" href="#">Log in</a>
+      <a class="btn" href="#">Get started</a>
+      <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+    </div>
+  </nav>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+  </script>
+</body>
+</html>

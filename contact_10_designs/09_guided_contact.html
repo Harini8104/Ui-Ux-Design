@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Share a few details and we'll connect you with the right person."><title>Guided Contact | Contact</title>
+<style>
+body{background:#f2f6fb;color:#1e2d43;font-family:Arial;margin:0}.wrap{max-width:850px;margin:55px auto;padding:20px}.head{text-align:center}.head p{color:#7b899b}.box{background:white;margin-top:35px;padding:35px;border-radius:15px;box-shadow:0 15px 45px #1a3b6810}.steps{display:flex;justify-content:center;gap:22px;margin-bottom:30px;color:#426da8;font-size:13px}.steps span{background:#eaf0f8;border-radius:50%;padding:9px 12px}form{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px}.wide{grid-column:1/-1}input,select,textarea{padding:13px;border:1px solid #dce4ee;border-radius:8px;font:inherit}textarea{min-height:110px}button{background:#285ca6;color:white;border:0;padding:14px;border-radius:8px;justify-self:end}
+*{box-sizing:border-box} body{animation:enter .4s ease both} @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+input:focus,textarea:focus,select:focus{outline:2px solid #7aa5d8;outline-offset:1px}
+button{cursor:pointer;transition:transform .2s,opacity .2s}button:hover{transform:translateY(-2px)}
+@media(max-width:760px){.panel,.grid,.layout,.content,.hero,.lower,.app{grid-template-columns:1fr!important}form{grid-template-columns:1fr!important}.wide{grid-column:auto!important}.head{display:block}.side h1{margin-top:30px}.wrap{margin:25px auto}}
+</style></head><body>
+<main class="wrap"><header class="head"><small>CONTACT TEAM</small><h1>How can we help?</h1><p>Share a few details and we'll connect you with the right person.</p></header><section class="box"><div class="steps"><span>1 &nbsp; YOUR DETAILS</span><span>2 &nbsp; YOUR ENQUIRY</span><span>3 &nbsp; SEND</span></div><form><div class="field">Full name<input required></div><div class="field">Work email<input type="email" required></div><div class="field">Company<input></div><div class="field">Department<select><option>General enquiry</option><option>Sales</option><option>Support</option></select></div><div class="field wide">What would you like to discuss?<textarea required></textarea></div><button class="wide" type="submit">Send enquiry</button></form></section></main>
+<script>
+document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const b=form.querySelector('button');const old=b.textContent;b.textContent='Message ready — connect your backend to send';b.disabled=true;setTimeout(()=>{b.textContent=old;b.disabled=false},2500)}));
+</script></body></html>

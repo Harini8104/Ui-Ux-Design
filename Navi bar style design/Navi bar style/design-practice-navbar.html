@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design Practice Navbar</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #0F0F0F; --yellow: #FEFE72; --line: #343434; --white: #FEFEFE; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Inter, "Helvetica Neue", Arial, sans-serif; background: var(--ink); color: var(--white); min-height: 100vh; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 20px 32px; }
+  .logo { font-weight: 500; font-size: 20px; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
+  .tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; list-style: none; }
+  .tabs a { display: block; padding: 9px 20px; border-radius: 999px; font-size: 15px; color: var(--white); text-decoration: none; transition: background .2s, color .2s; }
+  .tabs a:hover { background: var(--line); }
+  .tabs a[aria-current="page"] { background: var(--yellow); color: var(--ink); }
+  .btn { font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px; background: var(--yellow); color: var(--ink); text-decoration: none; border: 1px solid var(--yellow); transition: background .2s, color .2s; }
+  .btn:hover { background: transparent; color: var(--yellow); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; font: 500 14px Inter, sans-serif; color: var(--white); cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+  @media (max-width: 860px) {
+    .nav { flex-wrap: wrap; padding: 16px 20px; }
+    .tabs, .nav > .btn { display: none; }
+    .menu-btn { display: block; }
+    .nav.open .tabs { display: flex; flex-direction: column; width: 100%; order: 3; border-radius: 20px; }
+  }
+</style>
+</head>
+<body>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a class="logo" href="#">Design Practice</a>
+    <ul class="tabs">
+      <li><a href="#" aria-current="page">Home</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Work</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <a class="btn" href="#">Book a call</a>
+    <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+  </nav>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+    document.querySelectorAll('.tabs a').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.tabs a').forEach(x => x.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'page');
+    }));
+  </script>
+</body>
+</html>

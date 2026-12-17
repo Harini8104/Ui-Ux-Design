@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bobbin Navbar</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --sand: #998C76; --stone: #726C61; --cocoa: #53463C; --butter: #FBF27D; --serif: Newsreader, "GT Alpina", Georgia, serif; --sans: Inter, "GT Standard", system-ui, sans-serif; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--sans); background: var(--cocoa); color: var(--butter); min-height: 100vh; }
+  /* Swap the gradient for a photo with: --hero-image: url(...) */
+  .hero {
+    --hero-image: none;
+    min-height: 100vh;
+    background:
+      linear-gradient(to bottom, rgba(83,70,60,.55), rgba(83,70,60,.1) 40%, rgba(83,70,60,.65)),
+      var(--hero-image),
+      linear-gradient(155deg, var(--sand) 0%, var(--stone) 50%, var(--cocoa) 100%);
+    background-size: cover;
+    background-position: center;
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; max-width: 1280px; margin: 0 auto; padding: 24px 40px; }
+  .logo { font-family: var(--serif); font-weight: 500; font-size: 30px; letter-spacing: -0.01em; color: var(--butter); text-decoration: none; }
+  .links { display: flex; gap: 36px; list-style: none; }
+  .links a { font-size: 15px; color: var(--butter); text-decoration: none; opacity: .9; }
+  .links a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 6px; }
+  .btn { font-size: 15px; font-weight: 500; padding: 11px 22px; border-radius: 999px; background: var(--butter); color: var(--cocoa); border: 1px solid var(--butter); text-decoration: none; transition: background .2s, color .2s; }
+  .btn:hover { background: transparent; color: var(--butter); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--butter); border-radius: 999px; padding: 9px 16px; font: 500 14px var(--sans); color: var(--butter); cursor: pointer; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--butter); outline-offset: 3px; }
+  @media (max-width: 800px) {
+    .nav { flex-wrap: wrap; padding: 16px 20px; }
+    .links, .nav > .btn { display: none; }
+    .menu-btn { display: block; }
+    .nav.open .links { display: flex; flex-direction: column; gap: 16px; width: 100%; order: 3; padding-top: 18px; }
+  }
+</style>
+</head>
+<body>
+  <div class="hero">
+    <nav class="nav" id="nav" aria-label="Main">
+      <a class="logo" href="#">Bobbin</a>
+      <ul class="links">
+        <li><a href="#">Product</a></li>
+        <li><a href="#">For schools</a></li>
+        <li><a href="#">Stories</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+      <a class="btn" href="#">Get started</a>
+      <button class="menu-btn" id="m" aria-expanded="false">Menu</button>
+    </nav>
+  </div>
+  <script>
+    const n = document.getElementById('nav'), m = document.getElementById('m');
+    m.onclick = () => { const o = n.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; };
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A lightweight accessible carousel with working previous and next controls.">
+<title>Featured Testimonial Carousel — Testimonials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17232d;--muted:#65727d;--line:#e4e9ed;--accent:#236b5b;--paper:#fff;--soft:#f5f7f6}
+*{box-sizing:border-box} body{margin:0;background:#f3f5f4;color:var(--ink);font-family:'DM Sans',sans-serif} .wrap{max-width:1180px;margin:auto;padding:84px 28px} .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0 0 16px} h1,h2{font-family:Manrope,sans-serif;letter-spacing:-.045em} h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:0;max-width:760px} .intro{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px} .intro p{max-width:330px;color:var(--muted);line-height:1.7;margin:0} .quote-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;min-width:0;box-shadow:0 8px 28px rgba(20,35,45,.035);animation:rise .7s both} .quote-mark{font-family:Georgia,serif;font-size:48px;line-height:.7;color:var(--accent);opacity:.8} .quote{font-size:16px;line-height:1.75;color:#34434d;margin:20px 0 28px} .person{display:flex;align-items:center;gap:12px} .person strong,.person small{display:block} .person strong{font-size:14px} .person small{font-size:12px;color:var(--muted);margin-top:4px} .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#e2eee9;color:#235b4d;font-size:12px;font-weight:700;flex:none} .avatar-1{background:#e8edf5;color:#435d84} .avatar-2{background:#f4e9df;color:#8c5b35} .avatar-3{background:#eee8f5;color:#70538d} .avatar-4{background:#e9eff0;color:#45656b} .avatar-5{background:#f4ece5;color:#8b6244} .muted-label{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase} @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}} @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+.carousel-shell{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:16px}.carousel-window{overflow:hidden}.carousel-track{display:flex;transition:transform .45s cubic-bezier(.2,.7,.2,1)}.carousel-track .quote-card{flex:0 0 100%;box-shadow:none;border-radius:12px;min-height:280px;padding:clamp(28px,5vw,54px)}.carousel-track .quote{font-size:clamp(17px,2.3vw,22px);max-width:760px}.nav{width:44px;height:44px;border:1px solid var(--line);background:#fff;border-radius:50%;font-size:20px;color:var(--ink);cursor:pointer;transition:.2s}.nav:hover{background:#e6f0eb;border-color:#c5d9cf}.carousel-footer{display:flex;justify-content:space-between;align-items:center;margin:22px 60px 0;color:var(--muted);font-size:12px}.dots{display:flex;gap:8px}.dot{width:7px;height:7px;border:0;border-radius:10px;background:#cbd4d0;padding:0;cursor:pointer}.dot.active{width:24px;background:var(--accent)}button:focus-visible{outline:3px solid #8bb9a7;outline-offset:3px}@media(max-width:600px){.wrap{padding:60px 16px}.intro{display:block}.intro p{margin-top:18px}.carousel-shell{grid-template-columns:32px minmax(0,1fr) 32px;gap:7px}.nav{width:32px;height:32px}.carousel-track .quote-card{min-height:340px;padding:26px 20px}.carousel-footer{margin:18px 40px 0}}
+</style></head>
+<body><main><section class="wrap carousel-section"><header class="intro"><div><p class="eyebrow">Client perspectives</p><h1>A better experience, in their words.</h1></div><p>A lightweight accessible carousel with working previous and next controls.</p></header><div class="carousel-shell"><button class="nav prev" aria-label="Previous testimonial">←</button><div class="carousel-window"><div class="carousel-track" id="track"><article class="quote-card ">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote">The team brought structure to a complex process. We now make decisions faster, and everyone has a clearer view of what needs to happen next.</p>
+      <div class="person">
+        <span class="avatar avatar-0">MP</span>
+        <span><strong>Maya Patel</strong><small>Head of Operations · Northstar Systems</small></span>
+      </div>
+    </article><article class="quote-card ">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote">From the first conversation to launch, the experience felt thoughtful and dependable. The result fits naturally into the way our teams work.</p>
+      <div class="person">
+        <span class="avatar avatar-1">DK</span>
+        <span><strong>Daniel Kim</strong><small>Product Director · Vertex Labs</small></span>
+      </div>
+    </article><article class="quote-card ">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote">We needed a partner who could understand the details without losing sight of the bigger picture. That balance made all the difference.</p>
+      <div class="person">
+        <span class="avatar avatar-2">AR</span>
+        <span><strong>Aisha Rahman</strong><small>Customer Experience Lead · Brightline Group</small></span>
+      </div>
+    </article><article class="quote-card ">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <p class="quote">Communication was consistent, delivery was organised, and the team stayed focused on outcomes. It has been a genuinely positive partnership.</p>
+      <div class="person">
+        <span class="avatar avatar-3">OC</span>
+        <span><strong>Oliver Chen</strong><small>Technology Manager · Fieldwork Digital</small></span>
+      </div>
+    </article></div></div><button class="nav next" aria-label="Next testimonial">→</button></div><div class="carousel-footer"><span id="count">01 / 04</span><div class="dots"><button class="dot active" aria-label="Show testimonial 1"></button><button class="dot" aria-label="Show testimonial 2"></button><button class="dot" aria-label="Show testimonial 3"></button><button class="dot" aria-label="Show testimonial 4"></button></div></div></section></main>
+<script>(()=>{const track=document.getElementById('track');if(!track)return;const dots=[...document.querySelectorAll('.dot')];const count=document.getElementById('count');let index=0;function show(n){index=(n+dots.length)%dots.length;track.style.transform=`translateX(-${index*100}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===index));count.textContent=`0${index+1} / 0${dots.length}`;}document.querySelector('.prev').addEventListener('click',()=>show(index-1));document.querySelector('.next').addEventListener('click',()=>show(index+1));dots.forEach((d,i)=>d.addEventListener('click',()=>show(i)));})();</script>
+</body></html>

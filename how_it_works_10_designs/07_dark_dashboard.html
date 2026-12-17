@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A dark, data-inspired panel with progress indicators and compact steps.">
+<title>Dark Dashboard — How It Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'DM Sans',Arial,sans-serif;min-height:100vh}a,button{font:inherit}
+body{background:#111b25;color:#f3f6f8}.how{max-width:1120px;margin:auto;padding:78px 28px}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px}.eyebrow{font-size:11px;letter-spacing:2px;color:#7da6b5;font-weight:800}h1{font-size:clamp(34px,4.5vw,52px);margin:13px 0;line-height:1.1}.head p:last-child{color:#a9b7c1}.status{border:1px solid #3a4c5a;border-radius:30px;padding:10px 14px;color:#b6c4cc;font-size:10px;letter-spacing:1px;white-space:nowrap}.status span{display:inline-block;width:7px;height:7px;background:#65c7a4;border-radius:50%;margin-right:8px}.panel{background:#1a2936;border:1px solid #30404d;border-radius:13px;padding:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}.panel article{position:relative;padding-top:24px;animation:fade .6s both}.panel article:nth-child(3){animation-delay:.1s}.panel article:nth-child(4){animation-delay:.2s}.panel article:nth-child(5){animation-delay:.3s}.rail{position:absolute;top:19px;left:28px;right:28px;height:2px;background:#40515d}.bar{height:100%;width:100%;background:#6bc5a7;transform-origin:left;animation:grow 1.2s ease-out}.meta{display:flex;justify-content:space-between;color:#81b2b5;font-size:10px;letter-spacing:1px}.meta b{color:#b4c2ca}.panel h2{font-size:21px;margin:24px 0 8px}.panel p{color:#aab8c2;font-size:14px;line-height:1.65;margin:0}.bottom{display:flex;gap:35px;color:#90a2ae;font-size:13px;margin-top:24px}.bottom span:before{content:'✓';color:#6bc5a7;margin-right:9px}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@media(max-width:760px){.head{display:block}.status{display:inline-block;margin-top:15px}.panel{grid-template-columns:1fr 1fr;row-gap:30px}.rail{display:none}.panel article{border-top:2px solid #40515d;padding-top:14px}.panel h2{margin:14px 0 7px}.bottom{flex-wrap:wrap;gap:14px}}@media(max-width:460px){.panel{grid-template-columns:1fr}.bottom{display:grid}}
+</style>
+</head>
+<body>
+<section class="how"><div class="head"><div><p class="eyebrow">THE DELIVERY MODEL</p><h1>A process you can track.</h1><p>Stay informed from the first brief to the final handover.</p></div><div class="status"><span></span> PROCESS OVERVIEW</div></div><div class="panel"><div class="rail"><div class="bar"></div></div><article><div class="meta"><span>PHASE 01</span><b>25%</b></div><h2>Discovery</h2><p>Goals, audience, and requirements are aligned.</p></article><article><div class="meta"><span>PHASE 02</span><b>50%</b></div><h2>Planning</h2><p>Scope, schedule, and success measures are agreed.</p></article><article><div class="meta"><span>PHASE 03</span><b>75%</b></div><h2>Delivery</h2><p>The solution is developed, tested, and reviewed.</p></article><article><div class="meta"><span>PHASE 04</span><b>100%</b></div><h2>Launch</h2><p>Handover, support, and next steps are confirmed.</p></article></div><div class="bottom"><span>Clear milestones</span><span>Regular updates</span><span>Shared ownership</span></div></section>
+</body>
+</html>
